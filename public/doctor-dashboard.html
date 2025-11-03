@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Doctor Dashboard - Medicore</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="/css/styles.css" rel="stylesheet">
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+      <div class="container">
+        <a class="navbar-brand" href="/">Medicore</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="nav">
+          <ul class="navbar-nav ms-auto">
+            <!-- Doctor-only navbar: hide public links like About/Events/Contact -->
+            <li class="nav-item">
+              <button id="logoutBtn" class="btn btn-outline-danger ms-2">Logout</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="bg-primary text-white py-4">
+      <div class="container">
+        <h1 class="h3 mb-0">Doctor Dashboard</h1>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container py-4 flex-grow-1">
+      <div class="row">
+        <div class="col-12">
+          <div class="card shadow-sm">
+            <div class="card-header bg-white">
+              <h5 class="card-title mb-0">Your Appointments</h5>
+            </div>
+            <div class="card-body">
+              <div id="appointments" class="appointment-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-light py-4 mt-auto">
+      <div class="container text-center">&copy; Medicore Hospital</div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      async function loadAppointments(){
+        try {
+          const res = await fetch('/api/doctor/appointments');
+          if (res.status === 403) { 
+            location.href='/login.html'; 
+            return; 
+          }
+          const appts = await res.json();
+          
+          if (!appts.length) {
+            document.getElementById('appointments').innerHTML = `
+              <div class="text-center py-5">
+                <i class="bi bi-calendar2-x h1 text-muted"></i>
+                <p class="text-muted mt-2">No appointments yet</p>
+              </div>
+            `;
+            return;
+          }
+
+          const html = appts.map(a => `
+            <div class="card mb-3 ${a.status === 'pending' ? 'border-warning' : a.status === 'accepted' ? 'border-success' : a.status === 'rejected' ? 'border-danger' : ''}">
+              <div class="card-body">
+                <div class="row align-items-center">
+                  <div class="col">
+                    <h5 class="mb-1">
+                      <i class="bi bi-person-circle me-2"></i>
+                      ${a.patientName}
+                    </h5>
+                    <div class="text-muted small mb-2">
+                      <i class="bi bi-telephone me-2"></i>${a.mobile}
+                      <i class="bi bi-envelope ms-3 me-2"></i>${a.email}
+                    </div>
+                    <div class="mb-2">
+                      <span class="badge bg-info">
+                        <i class="bi bi-clipboard2-pulse me-1"></i>${a.disease}
+                      </span>
+                      <span class="badge ${a.status === 'pending' ? 'bg-warning' : a.status === 'accepted' ? 'bg-success' : 'bg-danger'} ms-2">
+                        ${a.status.charAt(0).toUpperCase() + a.status.slice(1)}
+                      </span>
+                    </div>
+                    ${a.scheduledAt ? `
+                      <div class="small text-success">
+                        <i class="bi bi-calendar-check me-1"></i>
+                        Scheduled: ${new Date(a.scheduledAt).toLocaleString()}
+                      </div>
+                    ` : ''}
+                  </div>
+                  ${a.status === 'pending' ? `
+                    <div class="col-auto">
+                      <div class="d-flex gap-2 align-items-center">
+                        <input type="datetime-local" class="form-control form-control-sm" id="dt-${a._id}" required>
+                        <button data-id="${a._id}" class="btn btn-success btn-sm accept">
+                          <i class="bi bi-check-circle me-1"></i>Accept
+                        </button>
+                        <button data-id="${a._id}" class="btn btn-danger btn-sm reject">
+                          <i class="bi bi-x-circle me-1"></i>Reject
+                        </button>
+                      </div>
+                    </div>
+                  ` : ''}
+                </div>
+              </div>
+            </div>
+          `).join('');
+          
+          document.getElementById('appointments').innerHTML = html;
+          
+          // Accept button handler
+          document.querySelectorAll('.accept').forEach(btn => btn.addEventListener('click', async (e) => {
+            const id = e.target.dataset.id;
+            const dt = document.getElementById('dt-'+id).value;
+            if (!dt) {
+              alert('Please select appointment date and time');
+              return;
+            }
+            try {
+              await fetch('/api/doctor/appointments/'+id+'/accept', {
+                method: 'PUT',
+                headers: {'Content-Type':'application/json'},
+                body: JSON.stringify({ scheduledAt: dt })
+              });
+              loadAppointments();
+            } catch (err) {
+              alert('Error accepting appointment');
+            }
+          }));
+
+          // Reject button handler
+          document.querySelectorAll('.reject').forEach(btn => btn.addEventListener('click', async (e) => {
+            if (!confirm('Are you sure you want to reject this appointment?')) return;
+            const id = e.target.dataset.id;
+            try {
+              await fetch('/api/doctor/appointments/'+id+'/reject', {
+                method: 'PUT'
+              });
+              loadAppointments();
+            } catch (err) {
+              alert('Error rejecting appointment');
+            }
+          }));
+        } catch (err) {
+          console.error('Error loading appointments:', err);
+          document.getElementById('appointments').innerHTML = '<div class="alert alert-danger">Error loading appointments</div>';
+        }
+      }
+
+      // Logout handler
+      document.getElementById('logoutBtn').addEventListener('click', async () => {
+        try {
+          await fetch('/api/logout', { method:'POST' });
+          location.href = '/';
+        } catch (err) {
+          alert('Error logging out');
+        }
+      });
+
+      // Load appointments on page load
+      loadAppointments();
+    </script>
+  </body>
+</html>

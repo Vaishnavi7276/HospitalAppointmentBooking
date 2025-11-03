@@ -1,0 +1,86 @@
+.root, :root { --primary-color: #2a9df4; }
+body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; }
+.hero { background-image: linear-gradient(135deg, rgba(0,0,0,0.15), rgba(0,0,0,0.05)); background: var(--primary-color); }
+.card-doctor { border: 1px solid #e9ecef; padding: 1rem; border-radius: .5rem; }
+.card-doctor h5 { margin-bottom: 0.2rem; }
+
+/* Small responsive tweaks */
+@media (max-width: 576px) {
+  .hero h1 { font-size: 1.6rem; }
+}
+
+/* Doctor card and photo styles */
+.card-doctor { transition: transform .18s ease, box-shadow .18s ease; background: #fff; }
+.card-doctor:hover { transform: translateY(-6px); box-shadow: 0 8px 24px rgba(42,157,244,0.12); }
+.doctor-photo { width: 110px; height: 110px; object-fit: cover; border-radius: 50%; border: 4px solid #fff; box-shadow: 0 6px 18px rgba(10,48,120,0.12); }
+.card-doctor .mb-1 a { color: #0d6efd; text-decoration: none; }
+
+/* Events styling */
+#events-list .card { border: none; border-radius: .75rem; background: linear-gradient(180deg,#ffffff,#f3f8ff); box-shadow: 0 8px 20px rgba(12,48,120,0.06); padding:1rem; }
+#events-list h5 { color: #0b5ed7; }
+#events-list .card p { color: #3b4756; }
+
+/* Login toggle styles */
+.login-toggle { display:flex; gap:0.5rem; background: rgba(42,157,244,0.08); padding:6px; border-radius:8px; width:fit-content; }
+.login-toggle button { border:0; background:transparent; padding:8px 14px; border-radius:6px; color:var(--primary-color); }
+.login-toggle button.active { background: linear-gradient(90deg,var(--primary-color),#0d6efd); color:#fff; box-shadow: 0 6px 18px rgba(13,110,253,0.18); }
+.login-panel { max-width:520px; margin: 0 auto; }
+.login-card { padding: 2rem; border-radius: 12px; box-shadow: 0 12px 30px rgba(10,30,60,0.08); }
+
+@media (max-width: 576px) {
+  .doctor-photo { width: 84px; height: 84px; }
+}
+
+/* Departments styles to match Medicore-like look */
+.departments-section h2 { font-weight:700; margin-bottom:1.5rem; color:#0b2a4a; }
+.dept-card {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  min-height: 170px;
+  background-size: cover;
+  background-position: center;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.dept-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.04), rgba(0,0,0,0.12));
+  transition: background .18s ease;
+}
+.dept-card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(10,30,60,0.12); }
+
+.dept-label {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 18px;
+  background: #fff;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-weight:600;
+  color: var(--primary-color);
+  box-shadow: 0 8px 20px rgba(42,157,244,0.08);
+}
+
+/* allow small cards on mobile to stack nicely */
+@media (max-width: 768px) {
+  .dept-card { min-height: 140px; }
+}
+
+/* Admin dashboard styles */
+.stat-card { border-radius: 12px; box-shadow: 0 8px 20px rgba(10,48,120,0.05); }
+.stat-icon { width:56px; height:56px; font-size:20px; }
+.table-responsive { margin-top: 12px; }
+.schedule-btn { min-width: 90px; }
+
+/* Make Bootstrap primary align with site primary color */
+.btn-primary { background: var(--primary-color) !important; border-color: var(--primary-color) !important; }
+.btn-primary:hover, .btn-primary:focus { filter: brightness(.95); }
+.navbar .navbar-brand.text-primary { color: var(--primary-color) !important; }
+.btn-outline-primary { color: var(--primary-color); border-color: var(--primary-color); }
+.btn-outline-primary:hover { background: var(--primary-color); color: #fff; }
+
+
+

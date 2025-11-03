@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Events - Medicore</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/styles.css" rel="stylesheet">
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+      <div class="container">
+        <a class="navbar-brand" href="/">Medicore</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="nav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="/#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="/events.html">Events</a></li>
+            <li class="nav-item"><a class="nav-link" href="/contact.html">Contact</a></li>
+            <li class="nav-item"><a class="nav-link" href="/registration.html">Register</a></li>
+            <li class="nav-item"><a class="nav-link" href="/login.html">Login</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <header class="hero text-white text-center py-5" style="background:#2a9df4;">
+      <div class="container">
+        <h1 class="display-5">Events & Health Camps</h1>
+        <p class="lead">Join our free health camps and awareness events.</p>
+      </div>
+    </header>
+
+    <div class="container py-5">
+      <h1>Upcoming Health Camps & Events</h1>
+
+      <div class="row mb-3">
+        <div class="col-md-4">
+          <input id="search" class="form-control" placeholder="Search events...">
+        </div>
+        <div class="col-md-4">
+          <select id="category" class="form-select">
+            <option value="all">All Categories</option>
+            <option value="cardio">Cardiology</option>
+            <option value="general">General Health</option>
+            <option value="pediatrics">Pediatrics</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="events-list" class="row g-4"></div>
+
+      <a href="/" class="btn btn-secondary mt-4">Back to Home</a>
+    </div>
+
+    <footer class="bg-light py-4">
+      <div class="container text-center">&copy; Medicore Hospital</div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/events.js"></script>
+  </body>
+</html>
